@@ -7,6 +7,16 @@ Tema 1 "La digitalizzazione dell'impresa", traccia 21.
 
 > Tutti i dati sono sintetici, generati per l'occasione, senza alcuna informazione personale.
 
+**Dashboard online:** [tecnosolution-analytics-pw.streamlit.app](https://tecnosolution-analytics-pw.streamlit.app) (pubblicata su Streamlit Community Cloud, nessuna installazione richiesta)
+
+![Dashboard TecnoSolution: filtri, indicatori, andamento mensile e top 5 fornitori](docs/img/fig4_kpi_andamento_fornitori.png)
+
+## Architettura
+
+![Pipeline del prototipo: generatore, CSV, ETL, data warehouse SQLite, query KPI, dashboard](docs/img/fig1_pipeline.png)
+
+Ogni stadio è un file distinto e i componenti comunicano solo tramite file: i CSV tra generatore ed ETL, il database SQLite tra ETL, query e dashboard.
+
 ## Cosa contiene
 
 | Componente | File | Descrizione |
@@ -86,6 +96,10 @@ Esegue le query di `sql/kpi.sql`: richieste totali, incassi, tempo medio di erog
 
 ## Modello dei dati (schema a stella)
 
+![Schema a stella: fatto_richieste collegato alle dimensioni Cliente, Fornitore, Operatore e Tempo](docs/img/fig2_schema_stella.png)
+
+Lo stesso schema in formato Mermaid:
+
 ```mermaid
 erDiagram
     dim_cliente   ||--o{ fatto_richieste : "sk_cliente"
@@ -147,11 +161,19 @@ Granularità del fatto: una riga per richiesta di servizio. La dimensione Tempo 
 streamlit run dashboard/app.py
 ```
 
-Si apre nel browser all'indirizzo http://localhost:8501. Contiene:
+Si apre nel browser all'indirizzo http://localhost:8501. La stessa dashboard è consultabile online su https://tecnosolution-analytics-pw.streamlit.app. Contiene:
 - **filtri** per periodo, zona e categoria di servizio, che aggiornano tutta la pagina;
 - **indicatori**: richieste totali, incassi, tempo medio di erogazione, clienti attivi, percentuale di clienti che tornano, percentuale di interventi in ritardo;
 - **grafici**: andamento mensile delle richieste, top 5 fornitori per incassi, richieste per zona e per categoria, mappa di calore per giorno della settimana e ora;
 - una **vista tabellare** con il riepilogo per zona e categoria e il download in CSV delle richieste filtrate.
+
+| Richieste per zona e categoria | Quando arrivano le richieste |
+|---|---|
+| ![Richieste per zona e per categoria](docs/img/fig5_zone_categorie.png) | ![Mappa di calore giorno per ora](docs/img/fig6_heatmap.png) |
+
+Esempio di filtro (Palermo e Caltanissetta, installazione software): la quota di clienti che tornano scende dal 54% al 30%.
+
+![Dashboard filtrata su Palermo e Caltanissetta](docs/img/fig7_filtro_esempio.png)
 
 ## Riproduzione completa in un minuto
 
